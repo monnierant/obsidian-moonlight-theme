@@ -62,3 +62,17 @@ jobs:
           path: ${{ runner.temp }}/trivy-sanitized.json
           retention-days: 7
           if-no-files-found: warn
+
+  style-quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@2028fbc5c25fe9cf00d9f06a71cc4710d4507903 # v6.0.0
+        with:
+          node-version: '20'
+      - name: Install dependencies
+        run: npm ci
+      - name: Report SCSS formatting issues (non-blocking)
+        continue-on-error: true
+        run: npm run lint:check
